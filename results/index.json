@@ -1,0 +1,23 @@
+{
+  "rows_seeded": 20000,
+  "repeats": 9,
+  "parameters": {
+    "day": "2026-01-01",
+    "minute": 480
+  },
+  "rows_returned": 16,
+  "results_equal": true,
+  "before": {
+    "plan": [
+      "SCAN trip",
+      "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+    ],
+    "median_ms": 2.080763
+  },
+  "after": {
+    "plan": [
+      "SEARCH trip USING INDEX ix_scheduled_day_minute (service_date=? AND departure_minute>?)"
+    ],
+    "median_ms": 0.013821
+  }
+}

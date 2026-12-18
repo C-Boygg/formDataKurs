@@ -1,0 +1,18 @@
+digraph Concept {
+  graph [rankdir=LR, bgcolor="white", nodesep=.20, ranksep=.48, pad=.08, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded", fontname="DejaVu Sans", fontsize=12, margin=".12,.08"];
+  edge [dir=none, fontname="DejaVu Sans", fontsize=9, labeldistance=1.5];
+  c [label="Перевозчик"];
+  r [label="Маршрут"];
+  p [label="Пункт маршрута"];
+  s [label="Остановка"];
+  t [label="Рейс"];
+  a [label="Событие\nсмены статуса"];
+  {rank=same; p; t}
+  {rank=same; s; a}
+  c -> r [taillabel="1", headlabel="0..N"];
+  r -> p [taillabel="1", headlabel="2..N"];
+  r -> t [taillabel="1", headlabel="0..N"];
+  p -> s [taillabel="0..N", headlabel="1"];
+  t -> a [taillabel="1", headlabel="0..1"];
+}

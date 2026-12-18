@@ -1,0 +1,20 @@
+test_analytics_and_empty_denominator (test_main.ScheduleTests.test_analytics_and_empty_denominator) ... ok
+test_bad_date_minute_and_status (test_main.ScheduleTests.test_bad_date_minute_and_status) ... ok
+test_csv_group_rollback_on_conflicting_stop (test_main.ScheduleTests.test_csv_group_rollback_on_conflicting_stop) ... ok
+test_csv_oversized_offset_rejects_only_one_group (test_main.ScheduleTests.test_csv_oversized_offset_rejects_only_one_group) ... ok
+test_first_two_selection_results (test_main.ScheduleTests.test_first_two_selection_results) ... ok
+test_foreign_key (test_main.ScheduleTests.test_foreign_key) ... ok
+test_import_counts_and_reject (test_main.ScheduleTests.test_import_counts_and_reject) ... ok
+test_index_keeps_ordered_results (test_main.ScheduleTests.test_index_keeps_ordered_results) ... ok
+test_json_round_trip (test_main.ScheduleTests.test_json_round_trip) ... ok
+test_midnight_and_direction (test_main.ScheduleTests.test_midnight_and_direction) ... ok
+test_retry_is_idempotent (test_main.ScheduleTests.test_retry_is_idempotent) ... ok
+test_status_rollback_and_terminal (test_main.ScheduleTests.test_status_rollback_and_terminal) ... ok
+test_stop_trigger_and_no_repeat (test_main.ScheduleTests.test_stop_trigger_and_no_repeat) ... ok
+test_unique_departure_and_trip_id (test_main.ScheduleTests.test_unique_departure_and_trip_id) ... ok
+test_zero_and_unused (test_main.ScheduleTests.test_zero_and_unused) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.057s
+
+OK

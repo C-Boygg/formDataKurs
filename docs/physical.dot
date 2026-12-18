@@ -1,0 +1,18 @@
+digraph Physical {
+  graph [rankdir=LR, bgcolor="white", nodesep=.16, ranksep=.38, pad=.08, fontname="DejaVu Sans", splines=polyline];
+  node [shape=record, fontname="DejaVu Sans", fontsize=10, margin=".07,.05"];
+  edge [fontname="DejaVu Sans", fontsize=9, arrowsize=.6, color="#333333"];
+  c [label="{carrier|PK code\l name\l}"];
+  r [label="{route|PK code\l FK carrier_code\l label\l}"];
+  p [label="{route_stop|PK, FK route_code\l PK position\l FK stop_code\l minutes_after_departure\l}"];
+  s [label="{stop|PK code\l name\l city\l}"];
+  t [label="{trip|PK id\l FK route_code\l service_date\l departure_minute\l status\l}"];
+  e [label="{trip_event|PK event_id\l FK, UQ trip_id\l old_status\l new_status\l recorded_at\l}"];
+  {rank=same; p; t}
+  {rank=same; s; e}
+  c -> r;
+  r -> p;
+  r -> t;
+  p -> s [dir=back];
+  t -> e;
+}

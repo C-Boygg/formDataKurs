@@ -1,0 +1,14 @@
+{
+  "route_stops_added": 7,
+  "route_stops_unchanged": 0,
+  "trips_added": 4,
+  "trips_unchanged": 0,
+  "rejected": [
+    {
+      "file": "JSON",
+      "row": 5,
+      "id": "T999",
+      "reason": "FOREIGN KEY constraint failed"
+    }
+  ]
+}

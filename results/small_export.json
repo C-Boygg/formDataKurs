@@ -1,0 +1,41 @@
+{
+  "trips": [
+    {
+      "id": "T001",
+      "route_code": "R01",
+      "service_date": "2026-12-01",
+      "departure": "08:00",
+      "status": "cancelled"
+    },
+    {
+      "id": "T002",
+      "route_code": "R01",
+      "service_date": "2026-12-01",
+      "departure": "23:30",
+      "status": "scheduled"
+    },
+    {
+      "id": "T003",
+      "route_code": "R02",
+      "service_date": "2026-12-01",
+      "departure": "10:00",
+      "status": "completed"
+    },
+    {
+      "id": "T004",
+      "route_code": "R02",
+      "service_date": "2026-12-02",
+      "departure": "10:00",
+      "status": "cancelled"
+    }
+  ],
+  "events": [
+    {
+      "event_id": 1,
+      "trip_id": "T001",
+      "old_status": "scheduled",
+      "new_status": "cancelled",
+      "recorded_at": "2026-12-18T20:40:01.801Z"
+    }
+  ]
+}

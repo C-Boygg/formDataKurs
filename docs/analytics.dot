@@ -1,0 +1,13 @@
+digraph Analytics {
+  graph [rankdir=LR, bgcolor="white", nodesep=.16, ranksep=.70, pad=.10, fontname="DejaVu Sans"];
+  node [shape=record, fontname="DejaVu Sans", fontsize=10, margin=".09,.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, arrowsize=.6, color="#333333"];
+  d [label="{dim_day|day\l}"];
+  r [label="{dim_route|code\l label\l}"];
+  c [label="{dim_carrier|code\l name\l}"];
+  f [label="{fact_trip|trip_id\l day\l route_code\l carrier_code\l trip_count\l completed_count\l cancelled_count\l}"];
+  {rank=same; d; r; c}
+  d -> f;
+  r -> f;
+  c -> f;
+}
