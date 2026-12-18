@@ -16,13 +16,23 @@ COLS = (
     "position", "stop_code", "stop_name", "city", "minutes_after_departure",
 )
 DEPARTURE = re.compile(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]")
-QUERY_TEXT = (ROOT / "queries.sql").read_text(encoding="utf-8")
-QUERIES = dict(re.findall(r"^-- \d+ (\w+)\n(.*?);", QUERY_TEXT, re.M | re.S))
+QUERY_NAMES = (
+    "departures", "date_range", "trip_catalog", "trip_stops", "direct",
+    "counts_by_route", "counts_by_status", "busy_carriers", "unused_routes",
+    "routes_at_stop", "change_status", "add_event",
+)
+QUERY_TEXT = (ROOT / "queries.sql").read_text(encoding="utf-8").strip().removesuffix(";")
+QUERIES = dict(zip(QUERY_NAMES, QUERY_TEXT.split(";"), strict=True))
 
 
-def connect(path):
-    conn = sqlite3.connect(path)
+def connect(path, read_only=False):
+    if read_only:
+        conn = sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)
+    else:
+        conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
+    if read_only:
+        return conn
     conn.execute("PRAGMA foreign_keys = ON")
     conn.executescript((ROOT / "schema.sql").read_text(encoding="utf-8"))
     conn.executescript((ROOT / "analytics.sql").read_text(encoding="utf-8"))
@@ -302,7 +312,7 @@ def main():
                 raise ValueError("требуется не менее 80 строк и одного повторения")
             result = benchmark(args.rows, args.repeats)
         else:
-            conn = connect(args.db)
+            conn = connect(args.db, read_only=args.command == "export")
             if args.command == "load":
                 result = load(conn, args.network, args.trips)
             elif args.command == "query":
@@ -324,13 +334,15 @@ def main():
                     params["minimum"] = args.minimum
                 if number == 10:
                     params["stop"] = required(args.stop)
-                result = select(conn, list(QUERIES)[number - 1], **params)
+                result = select(conn, QUERY_NAMES[number - 1], **params)
             elif args.command == "status":
                 change_status(conn, args.trip, args.status, args.simulate_failure)
                 result = {"trip": args.trip, "status": args.status}
             elif args.command == "export":
                 expected = snapshot(conn)
-                args.destination.write_text(json.dumps(expected, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                with args.destination.open("x", encoding="utf-8") as output:
+                    json.dump(expected, output, ensure_ascii=False, indent=2)
+                    output.write("\n")
                 reread = json.loads(args.destination.read_text(encoding="utf-8"))
                 result = {"trips": len(expected["trips"]), "events": len(expected["events"]), "reread_matches": reread == expected}
             else:

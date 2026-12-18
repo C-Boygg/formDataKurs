@@ -1,5 +1,7 @@
 import json
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -140,6 +142,26 @@ class ScheduleTests(unittest.TestCase):
         self.assertEqual(json.loads(json.dumps(before, ensure_ascii=False)), before)
         self.assertEqual(before["trips"][0]["departure"], "08:00")
         self.assertEqual(len(before["events"]), 1)
+
+    def test_cli_export_preserves_existing_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            database = Path(directory) / "demo.db"
+            destination = Path(directory) / "export.json"
+            command = [sys.executable, str(ROOT / "main.py"), "--db", str(database)]
+            result = subprocess.run([*command, "export", str(destination)], capture_output=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertFalse(database.exists())
+            self.assertFalse(destination.exists())
+            subprocess.run([*command, "load"], check=True, capture_output=True)
+            result = subprocess.run([*command, "export", str(database)], capture_output=True)
+            self.assertEqual(result.returncode, 2)
+            result = subprocess.run([*command, "export", str(destination)], check=True, capture_output=True)
+            self.assertTrue(json.loads(result.stdout)["reread_matches"])
+            self.assertEqual(len(json.loads(destination.read_text(encoding="utf-8"))["trips"]), 4)
+            before = destination.read_bytes()
+            result = subprocess.run([*command, "export", str(destination)], capture_output=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(destination.read_bytes(), before)
 
     def test_analytics_and_empty_denominator(self):
         result = analytics(self.conn)

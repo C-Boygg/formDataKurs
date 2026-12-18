@@ -1,5 +1,6 @@
 test_analytics_and_empty_denominator (test_main.ScheduleTests.test_analytics_and_empty_denominator) ... ok
 test_bad_date_minute_and_status (test_main.ScheduleTests.test_bad_date_minute_and_status) ... ok
+test_cli_export_preserves_existing_files (test_main.ScheduleTests.test_cli_export_preserves_existing_files) ... ok
 test_csv_group_rollback_on_conflicting_stop (test_main.ScheduleTests.test_csv_group_rollback_on_conflicting_stop) ... ok
 test_csv_oversized_offset_rejects_only_one_group (test_main.ScheduleTests.test_csv_oversized_offset_rejects_only_one_group) ... ok
 test_first_two_selection_results (test_main.ScheduleTests.test_first_two_selection_results) ... ok
@@ -15,6 +16,6 @@ test_unique_departure_and_trip_id (test_main.ScheduleTests.test_unique_departure
 test_zero_and_unused (test_main.ScheduleTests.test_zero_and_unused) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.057s
+Ran 16 tests in 0.741s
 
 OK
